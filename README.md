@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" alt="Blood Presence" width="280"></p>
+
 # Blood Presence
 
 **Status:** PROPOSED — named and mapped
