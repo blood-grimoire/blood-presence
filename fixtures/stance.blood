@@ -1,0 +1,5 @@
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        0
+    }
+}

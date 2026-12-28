@@ -1,0 +1,27 @@
+name: blood-presence
+version: 0.1.0
+status: cast
+purpose: Read a Blood program's declared services and render its stance card — class, law flags, and the stance digest.
+capabilities:
+  - std.sys.Stdio
+prohibited:
+  - network
+  - filesystem
+  - environment
+  - signing
+  - transaction_submission
+deterministic: true
+inputs:
+  stdin: a Blood source text
+outputs:
+  stdout: "the stance card — PRESENCE services=<list> class=<pure|stdio|io|open> digest=<fold>, then STANCE clean or the law flags"
+  exit_code: 0
+limits:
+  input_bytes: 1048576
+  execution_ms: 1000
+verification:
+  unit_tests: { required: true, result: "pass, 4 of 4 — pure kernels, stdio spells, both law flags, digest stability and drift" }
+  negative_tests: { required: true, result: "pass, a source carrying the net_with_fs or net_with_env shape earns its law flag instead of STANCE clean" }
+  property_tests: { required: true, result: "pass, the court's nine cast programs shared one digest at the cast and the digest moves when the stance drifts" }
+  independent_implementation: { required: true, result: "pass, the Python host presence.py agreed on all nine court cards at the cast" }
+  independent_review: { required: true, result: pending }
